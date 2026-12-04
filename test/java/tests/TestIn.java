@@ -1,32 +1,28 @@
 package tests;
-
-import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class TestIn extends BaseTest {
 
     @Test
-     public void testUserRegistration() {
+    public void testUserRegistration() {
+
         RegisterPage registerPage = new RegisterPage(driver);
+        CheckOutRegister checkoutRegistration = new CheckOutRegister(driver);
         ProductsPage productsPage = new ProductsPage(driver);
-        CheckoutRegistration checkoutRegistration = new CheckoutRegistration(driver);
 
-        registerPage.enterSauceDemo("standard_user","secret_sauce");
 
-        registerPage.clickButton();
+        registerPage.registerName("standard_user");
+        registerPage.registerPassword("secret_sauce");
+        registerPage.loginButton();
 
-        Assert.assertTrue(productsPage.isPageOpened(),"Не удалось войти на страницу товаров");
-
-        productsPage.AddToCart();
-
+        productsPage.Title();
+        productsPage.addProduct();
         productsPage.iconCart();
+        productsPage.buttonCheckOut();
 
-        productsPage.buttonCheck();
 
-        checkoutRegistration.RegistrationForm("Pablo","Lennon","20001");
-
-        checkoutRegistration.ContinueButton();
-
+        checkoutRegistration.registrationForm("Pablo", "Lennon", "12345");
+        checkoutRegistration.continueButton();
         checkoutRegistration.buttonFinish();
     }
 }

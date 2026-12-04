@@ -1,38 +1,49 @@
 package tests;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import java.time.Duration;
+import org.testng.Assert;
+
+public class ProductsPage extends BasePage {
+
+    @FindBy(className = "title")
+    private WebElement pageTitle;
+
+    @FindBy(xpath = "//button[@data-test='add-to-cart-sauce-labs-bolt-t-shirt']")
+    private WebElement productAdd;
+
+    @FindBy(xpath = "//a[@class='shopping_cart_link']")
+    private WebElement cartIcon;
+    @FindBy(xpath = "//div[@class='inventory_item_name']")
+
+    private WebElement boltTshirt;
+
+    @FindBy(xpath = "//button[@class='btn btn_action btn_medium checkout_button ']" )
+    private WebElement checkOutButton;
 
 
-public class ProductsPage{
-    private final WebDriver driver;
-
-    private final By pageTitle = By.className("title");
-    private final By productAdd = By.xpath("//button[@data-test='add-to-cart-sauce-labs-bolt-t-shirt']");
-    private final By cartIcon = By.xpath("//a[@class='shopping_cart_link']");
-    private final By checkOut = By.xpath("//button[@class='btn btn_action btn_medium checkout_button ']");
-
-    public ProductsPage (WebDriver driver){
-        this.driver = driver;
+    public ProductsPage(WebDriver driver) {
+        super(driver);
+        PageFactory.initElements(driver,this);
     }
 
-    public boolean isPageOpened() {
-        return driver.findElement(pageTitle).isDisplayed();
-    }
+    public void Title() {waitDriver.until(ExpectedConditions.visibilityOf(pageTitle));}
 
-    public void AddToCart() {
-        driver.findElement(productAdd).click();
+    public void addProduct(){
+        productAdd.click();
     }
-
-        public void iconCart() {
-            driver.findElement(cartIcon).click();
+    public void iconCart(){
+        cartIcon.click();
+        waitDriver.until(ExpectedConditions.visibilityOf(boltTshirt));
+         String actualItemName = boltTshirt.getText();
+         String expectedItemName = "Sauce Labs Bolt T-Shirt";
+         Assert.assertEquals(actualItemName,expectedItemName,
+                "Ошибка! В корзине не тот товар.Ожидали : " + expectedItemName + ", а нашли: "+ actualItemName);
     }
-
-    public void buttonCheck() {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(checkOut)).click();
+    public void buttonCheckOut() {
+        checkOutButton.click();
     }
 }

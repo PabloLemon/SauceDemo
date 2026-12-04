@@ -11,14 +11,14 @@ import java.time.Duration;
 public class BaseTest {
 
     protected WebDriver driver;
-
+    protected  WebDriverWait waitDriver;
 
     @BeforeMethod
     public void setUp() {
         driver = new ChromeDriver();
         driver.manage().window().maximize();
         driver.get("https://www.saucedemo.com/");
-        WebDriverWait webDriverWait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        waitDriver = new WebDriverWait(driver,Duration.ofSeconds(10));
     }
 
     @AfterMethod(alwaysRun = true)

@@ -1,27 +1,36 @@
 package tests;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
-public class RegisterPage extends BaseTest{
+public class RegisterPage extends BasePage{
 
-   // WebDriver driver;
+    @FindBy(xpath = "//input[@data-test='username']")
+    private WebElement userNameInput;
 
-    private final By userNameInput = By.xpath("//input[@data-test='username']");
-    private final By passwordInput = By.xpath("//input[@data-test='password']");
-    private final By buttonLogin = By.xpath("//input[@data-test='login-button']");
+    @FindBy(xpath = "//input[@data-test='password']")
+    private WebElement passwordInput;
+
+    @FindBy(xpath ="//input[@data-test='login-button']")
+    private WebElement buttonLogin;
 
     public RegisterPage(WebDriver driver){
-        this.driver=driver;
+        super(driver);
+        PageFactory.initElements(driver,this);
     }
 
-    public void enterSauceDemo (String name,String password) {
-
-        driver.findElement(userNameInput).sendKeys(name);
-        driver.findElement(passwordInput).sendKeys(password);
+    public void registerName(String name) {
+        waitDriver.until(ExpectedConditions.visibilityOf(userNameInput));
+        userNameInput.sendKeys(name);
+    }
+    public void registerPassword(String password){
+        passwordInput.sendKeys(password);
     }
 
-    public void clickButton() {
-        driver.findElement(buttonLogin).click();
+    public void loginButton() {
+        buttonLogin.click();
     }
 }
