@@ -17,6 +17,9 @@ public class RegisterPage extends BasePage{
     @FindBy(xpath ="//input[@data-test='login-button']")
     private WebElement buttonLogin;
 
+    @FindBy(xpath ="//h3[@data-test='error']")
+    private WebElement errorMessageLocator;
+
     public RegisterPage(WebDriver driver){
         super(driver);
         PageFactory.initElements(driver,this);
@@ -32,5 +35,9 @@ public class RegisterPage extends BasePage{
 
     public void loginButton() {
         buttonLogin.click();
+    }
+
+    public String getErrorMessage() {
+        return errorMessageLocator.getText();
     }
 }
