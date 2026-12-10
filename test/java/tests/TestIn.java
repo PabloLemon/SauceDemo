@@ -20,6 +20,8 @@ public class TestIn extends BaseTest {
         productsPage.Title();
         productsPage.addProduct();
         productsPage.iconCart();
+
+
         productsPage.buttonCheckOut();
 
 
