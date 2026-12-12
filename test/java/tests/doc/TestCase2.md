@@ -13,4 +13,6 @@
 | 1 | Ввести логин `locked_out_user` в поле Username | В поле отображается логин |
 | 2 | Ввести пароль `secret_sauce` в поле Password | Пароль скрыт точками |
 | 3 | Нажать кнопку Login | Вход в систему не выполняется (остаемся на странице авторизации) |
-| 4 | Проверить сообщение об ошибке | Появляется текст: "Epic sadface: Sorry, this user has been locked out." |
+| 4 | Проверить сообщение об ошибке | Появляется текст: "Epic sadface: Sorry, this user<br/> has been locked out." |
+## Статус:
+PASSED

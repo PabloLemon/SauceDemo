@@ -14,3 +14,6 @@
 | 2 | Ввести верный пароль `secret_sauce` в поле Password | Пароль скрыт точками |
 | 3 | Нажать кнопку Login | Вход в систему не выполняется |
 | 4 | Проверить сообщение об ошибке | Появляется текст: "Epic sadface: Username and password do not match any user in this service" |
+
+## Статус:
+PASSED
